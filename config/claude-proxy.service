@@ -1,0 +1,20 @@
+[Unit]
+Description=Claude Proxy API Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/claude-proxy
+Environment="PATH=/opt/claude-proxy/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/opt/claude-proxy/venv/bin/python /opt/claude-proxy/app.py
+Restart=always
+RestartSec=10
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=claude-proxy
+
+[Install]
+WantedBy=multi-user.target
